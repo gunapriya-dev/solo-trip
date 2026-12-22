@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderSolo | Explore. Plan. Travel.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+    <div class="auth-panel">
+      <div class="auth-brand"><span class="brand-mark">▲</span><span>WanderSolo<small>EXPLORE . PLAN .
+            TRAVEL</small></span></div>
+      <div class="auth-copy">
+        <p class="eyebrow">YOUR NEXT ADVENTURE BEGINS HERE</p>
+        <h1 id="authTitle">Travel your way.</h1>
+        <p>Sign in to plan your solo journey, save your ideas and explore new places.</p>
+      </div>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" id="loginTab">Login</button><button
+          type="button" class="auth-tab" id="registerTab">Create account</button></div>
+      <form id="loginForm" class="auth-form">
+        <label>Email address<input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email"
+            required></label>
+        <label>Password<input id="loginPassword" type="password" placeholder="Enter your password"
+            autocomplete="current-password" minlength="4" required></label>
+        <p class="auth-message" id="loginMessage" aria-live="polite"></p>
+        <button class="primary-btn full" type="submit">Login and explore →</button>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label>Your name<input id="registerName" type="text" placeholder="Enter your name" autocomplete="name"
+            required></label>
+        <label>Email address<input id="registerEmail" type="email" placeholder="you@example.com" autocomplete="email"
+            required></label>
+        <label>Create password<input id="registerPassword" type="password" placeholder="At least 4 characters"
+            autocomplete="new-password" minlength="4" required></label>
+        <p class="auth-message" id="registerMessage" aria-live="polite"></p>
+        <button class="primary-btn full" type="submit">Create account →</button>
+      </form>
+      <p class="auth-note">Demo login for this project. Use a test email and password.</p>
+    </div>
+    <div class="auth-visual">
+      <div><span>✦</span>
+        <h2>Go where you feel alive.</h2>
+        <p>Discover beautiful places, local food and memorable journeys.</p>
+      </div>
+    </div>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">▲</span><span>WanderSolo<small>Explore . Plan .
+          Travel</small></span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+    <nav class="navigation" id="navigation">
+      <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
+      <button class="nav-link" data-page="places">♧ <span>Top Places</span></button>
+      <button class="nav-link" data-page="food">♨ <span>Food Guide</span></button>
+      <button class="nav-link" data-page="planner">▦ <span>Trip Planner</span></button>
+      <button class="nav-link" data-page="transport">▣ <span>Transport</span></button>
+      <button class="nav-link" data-page="budget">▤ <span>Budget</span></button>
+      <button class="nav-link" data-page="hotels">▱ <span>Hotels</span></button>
+      <button class="nav-link" data-page="weather">☼ <span>Weather</span></button>
+      <button class="nav-link" data-page="safety">♢ <span>Safety</span></button>
+    </nav>
+    <button class="profile" id="profileButton" title="Log out">●</button>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="hero-kicker">YOUR JOURNEY STARTS HERE</p>
+          <h1>Solo <span>Travel Guide</span></h1>
+          <h2>Discover the world on your own</h2>
+          <p class="hero-copy">Plan your trip, explore amazing places and travel freely!</p>
+          <form class="hero-search" id="heroSearch">
+            <label>⌖ <select id="homeDestination" aria-label="Choose destination">
+                <option>Ooty</option>
+                <option>Munnar</option>
+                <option>Manali</option>
+                <option>Kerala</option>
+              </select></label>
+            <label>▦ <input type="date" id="homeDate" aria-label="Travel date"></label>
+            <button class="primary-btn" type="submit">⌕ &nbsp;Search</button>
+          </form>
+        </div>
+        <div class="hero-note">Travel More<br>Worry Less <span>⌁</span></div>
+      </div>
+
+      <section class="content-section home-places">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE YOUR DESTINATION</p>
+            <h2>⌖ &nbsp;Top 10 Places to Visit in <span id="homePlaceName">Ooty</span></h2>
+            <p>Explore the most beautiful attractions</p>
+          </div>
+          <button class="outline-btn" data-page="places">View All →</button>
+        </div>
+        <div class="place-strip" id="homePlaceCards"></div>
+      </section>
+      <section class="quick-actions">
+        <button class="quick-card mint" data-page="planner"><span>◉</span><b>Plan Your Trip<small>Smart
+              Itinerary</small></b></button>
+        <button class="quick-card lilac" data-page="budget"><span>▦</span><b>Calculate Budget<small>Travel
+              Cost</small></b></button>
+        <button class="quick-card peach" data-page="hotels"><span>▰</span><b>Find Best Stays<small>Hotels &
+              Homestays</small></b></button>
+        <button class="quick-card blue" data-page="safety"><span>⬟</span><b>Stay Safe<small>Travel
+              Tips</small></b></button>
+      </section>
+    </section>
+
+    <section class="page inner-page" id="places">
+      <div class="page-heading">
+        <p class="eyebrow">MAKE EVERY STOP COUNT</p>
+        <h1>Top places to explore</h1>
+        <p>Discover attractions, timings and entry details.</p>
+      </div>
+      <div class="filter-row"><label>Choose destination <select id="placeDestination">
+            <option>Ooty</option>
+            <option>Munnar</option>
+            <option>Manali</option>
+            <option>Kerala</option>
+          </select></label><span>10 handpicked attractions</span></div>
+      <div class="cards-grid" id="allPlaceCards"></div>
+    </section>
+
+    <section class="page inner-page" id="food">
+      <div class="page-heading">
+        <p class="eyebrow">TASTE THE LOCAL CULTURE</p>
+        <h1>Food worth travelling for</h1>
+        <p>Discover local favourites, popular dishes and estimated prices.</p>
+      </div>
+      <div class="filter-row"><label>Destination <select id="foodDestination">
+            <option>Kerala</option>
+            <option>Ooty</option>
+            <option>Manali</option>
+          </select></label></div>
+      <div class="cards-grid" id="foodCards"></div>
+    </section>
+
+    <section class="page inner-page" id="planner">
+      <div class="page-heading">
+        <p class="eyebrow">LESS PLANNING, MORE WANDERING</p>
+        <h1>Your trip, beautifully planned.</h1>
+        <p>Choose your destination and number of days. We'll create a simple day-wise route.</p>
+      </div>
+      <div class="feature-layout">
+        <div class="form-card">
+          <h2>Build your itinerary</h2><label>Destination<select id="planDestination">
+              <option>Ooty</option>
+              <option>Munnar</option>
+              <option>Manali</option>
+              <option>Kerala</option>
+            </select></label><label>Number of days<input type="number" id="planDays" min="1" max="7"
+              value="3"></label><label>Travel style<select id="travelStyle">
+              <option>Balanced</option>
+              <option>Budget friendly</option>
+              <option>Relaxed</option>
+            </select></label><button class="primary-btn full" id="makePlan">Create my itinerary →</button>
+        </div>
+        <div class="result-card" id="itineraryResult">
+          <div class="result-icon">✦</div>
+          <h2>Your journey starts here</h2>
+          <p>Your personalised day-wise itinerary will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page inner-page" id="transport">
+      <div class="page-heading">
+        <p class="eyebrow">GET THERE WITH EASE</p>
+        <h1>Find your transport</h1>
+        <p>Compare ways to travel from your starting point to your destination.</p>
+      </div>
+      <div class="form-card transport-form">
+        <div class="route-fields"><label>From<input id="source" value="Chennai"
+              placeholder="Enter source city"></label><button class="swap-btn" id="swapRoute"
+            title="Swap locations">⇄</button><label>To<input id="destination" value="Ooty"
+              placeholder="Enter destination"></label><label>Travel date<input id="transportDate" type="date"></label>
+        </div><button class="primary-btn" id="searchTransport">Search transport →</button>
+        <div id="transportResults" class="transport-results">Enter your source and destination to view travel options.
+        </div>
+      </div>
+      <p class="disclaimer">Demo note: live seats, schedules and fares are not retrieved here. Use the provider links to
+        check current availability.</p>
+    </section>
+
+    <section class="page inner-page" id="budget">
+      <div class="page-heading">
+        <p class="eyebrow">PLAN YOUR SPENDING</p>
+        <h1>Trip budget calculator</h1>
+        <p>Estimate your travel expenses before you start your journey.</p>
+      </div>
+      <div class="budget-layout">
+        <div class="form-card budget-form"><label>Transport cost (₹)<input class="budget-input" type="number"
+              value="1800" min="0"></label><label>Accommodation (₹)<input class="budget-input" type="number"
+              value="2400" min="0"></label><label>Food (₹)<input class="budget-input" type="number" value="1200"
+              min="0"></label><label>Sightseeing (₹)<input class="budget-input" type="number" value="600"
+              min="0"></label><label>Other expenses (₹)<input class="budget-input" type="number" value="500"
+              min="0"></label></div>
+        <div class="total-card">
+          <p>YOUR ESTIMATED TRIP COST</p><strong id="budgetTotal">₹6,500</strong><span>Estimated amount for one
+            traveller</span>
+          <div class="budget-breakdown" id="budgetBreakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page inner-page" id="hotels">
+      <div class="page-heading">
+        <p class="eyebrow">REST & RECHARGE</p>
+        <h1>Find your perfect stay</h1>
+        <p>Choose a stay that fits your travel style and budget.</p>
+      </div>
+      <div class="cards-grid" id="hotelCards"></div>
+      <p class="disclaimer">Prices are examples only. Check current rates, reviews, safety and location before booking.
+      </p>
+    </section>
+
+    <section class="page inner-page" id="weather">
+      <div class="page-heading">
+        <p class="eyebrow">PICK THE RIGHT SEASON</p>
+        <h1>Weather & best time to visit</h1>
+        <p>Plan around the seasons and check the forecast before departure.</p>
+      </div>
+      <div class="weather-card">
+        <div><span class="weather-symbol">☀</span>
+          <p class="eyebrow">TRAVEL TIP</p>
+          <h2>Check the forecast before you go</h2>
+          <p>Weather changes by destination and season. Pack suitable clothing and check local alerts before travelling.
+          </p><a class="primary-btn link-btn" href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India
+            weather forecast ↗</a>
+        </div>
+        <div class="season-list">
+          <div><b>Winter</b><span>Carry warm layers in hill stations.</span></div>
+          <div><b>Summer</b><span>Plan outdoor visits in cooler hours.</span></div>
+          <div><b>Monsoon</b><span>Check rain and road conditions.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page inner-page" id="safety">
+      <div class="page-heading">
+        <p class="eyebrow">TRAVEL SMART, TRAVEL SAFE</p>
+        <h1>Your safety comes first</h1>
+        <p>Keep these simple precautions in mind during your solo trip.</p>
+      </div>
+      <div class="cards-grid safety-grid">
+        <article class="info-card"><span>☎</span>
+          <h2>Emergency help</h2>
+          <p>India emergency response number</p><a href="tel:112" class="primary-btn link-btn">Call 112</a>
+        </article>
+        <article class="info-card"><span>⌖</span>
+          <h2>Share your location</h2>
+          <p>Share your itinerary and live location with someone you trust.</p>
+        </article>
+        <article class="info-card"><span>▣</span>
+          <h2>Choose verified stays</h2>
+          <p>Read recent reviews and check the neighbourhood before booking.</p>
+        </article>
+        <article class="info-card"><span>✚</span>
+          <h2>Know nearby help</h2>
+          <p>Save the contact details of local police and hospitals before you travel.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer><b>WanderSolo</b><span>Explore . Plan . Travel</span><span>Travel more, worry less.</span></footer>
+
+  <div class="modal-backdrop" id="imageModal" aria-hidden="true">
+    <div class="image-modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <p class="modal-title" id="modalTitle"></p><img id="modalImage" src="" alt="">
+      <div class="modal-details" id="modalDetails"></div>
+      <p id="modalDescription"></p><button class="primary-btn" id="modalCloseBottom">Close</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+
+</html>
